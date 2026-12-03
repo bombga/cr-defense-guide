@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clash Royale Defense Guide</title>
+  <title>Clash Royale Defense Guide | クラロワ防衛施設配置シミュレーター</title>
+  <meta name="description"
+    content="Interactive Clash Royale defense building placement simulator (4-4, 4-3, 3-4, Center). クラロワの防衛施設（大砲・テスラ・ボムタワー・インフェルノ・墓石・ゴブリンの小屋・檻）の最適配置を1マス単位で確認できる無料シミュレーター。">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
     rel="stylesheet">
 
   <style>
@@ -50,19 +52,51 @@
         radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 28px 28px;
       color: #fff;
-      font-family: 'Inter', -apple-system, sans-serif;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100vh;
-      padding: 16px 20px 10px;
+      padding: 16px 20px 24px;
       overflow-x: hidden;
     }
 
     header {
       text-align: center;
       margin-bottom: 14px;
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #2563eb;
+      color: #fff;
     }
 
     h1 {
@@ -129,7 +163,7 @@
       border-radius: 10px;
       padding: 6px 2px;
       color: #cbd5e1;
-      font-family: 'Lilita One', cursive;
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
       font-size: 0.7rem;
       letter-spacing: 0.2px;
       cursor: pointer;
@@ -181,7 +215,7 @@
       padding: 8px 6px;
       border-radius: 10px;
       color: #94a3b8;
-      font-family: 'Lilita One', cursive;
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
       font-size: 0.88rem;
       letter-spacing: 0.4px;
       cursor: pointer;
@@ -211,7 +245,7 @@
     }
 
     .info-box strong {
-      font-family: 'Lilita One', cursive;
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
       font-size: 0.98rem;
       letter-spacing: 0.5px;
       color: #38bdf8;
@@ -424,8 +458,51 @@
       margin-top: 4px;
     }
 
-    footer {
+    /* SEO & 攻略解説セクション */
+    .guide-section {
+      margin-top: 32px;
+      max-width: 920px;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 24px 28px;
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    .guide-section h2 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.35rem;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
       margin-top: 14px;
+    }
+
+    .guide-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .guide-card h3 {
+      color: #38bdf8;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      margin-top: 20px;
       text-align: center;
       font-size: 0.72rem;
       color: #64748b;
@@ -440,6 +517,12 @@
 
     /* スマホ・タブレット画面用のレスポンシブ調整 */
     @media (max-width: 900px) {
+      .lang-switch {
+        position: static;
+        display: inline-flex;
+        margin-bottom: 10px;
+      }
+
       .main-container {
         flex-direction: column-reverse;
         gap: 20px;
@@ -449,6 +532,10 @@
         width: 100%;
         max-width: 460px;
         padding: 16px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -501,15 +588,19 @@
 <body>
 
   <header>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+    </div>
     <h1>CLASH ROYALE DEFENSE GUIDE</h1>
-    <div class="subtitle">Interactive Placement & Tile-by-Tile Defense Simulator</div>
+    <div class="subtitle" id="uiSubtitle">Interactive Placement & Tile-by-Tile Defense Simulator</div>
   </header>
 
   <div class="main-container">
     <div class="controls-panel">
       <!-- 敵の主軸選択 (10体グリッド) -->
       <div class="control-group">
-        <label>Enemy Win Condition</label>
+        <label id="lblEnemy">Enemy Win Condition</label>
         <div class="card-slots" id="enemySlots">
           <button type="button" class="card-btn active" data-card="hog" onclick="setEnemy('hog')">
             <img src="https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/hog-rider.png"
@@ -572,7 +663,7 @@
 
       <!-- 攻めレーン選択 -->
       <div class="control-group">
-        <label>Attack Lane</label>
+        <label id="lblLane">Attack Lane</label>
         <div class="toggle-group">
           <button type="button" class="toggle-btn active" id="btnLeft" onclick="setLane('left')">Left Lane</button>
           <button type="button" class="toggle-btn" id="btnRight" onclick="setLane('right')">Right Lane</button>
@@ -581,7 +672,7 @@
 
       <!-- 出し位置切り替えグループ (空ユニット用) -->
       <div class="control-group" id="spawnGroup">
-        <label>Enemy Spawn Position (Air / Path)</label>
+        <label id="lblSpawn">Enemy Spawn Position (Air / Path)</label>
         <div class="toggle-group">
           <button type="button" class="toggle-btn active" id="btnOuter" onclick="setSpawnPos('outer')">Outer
             Edge</button>
@@ -591,7 +682,7 @@
 
       <!-- 自分の防衛施設カード選択 -->
       <div class="control-group">
-        <label>Your Defense Building</label>
+        <label id="lblDefense">Your Defense Building</label>
         <div class="card-slots defense-grid" id="defenseSlots">
           <button type="button" class="card-btn active" data-card="cannon" onclick="setDefense('cannon')">
             <img src="https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/cannon.png" alt="Cannon">
@@ -682,6 +773,11 @@
     </div>
   </div>
 
+  <!-- 検索流入・攻略ガイドセクション -->
+  <section class="guide-section" id="guideSection">
+    <!-- 言語に応じて自動描画 -->
+  </section>
+
   <footer>
     This material is unofficial and is not endorsed by Supercell. For more information see <a
       href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">Supercell's Fan Content
@@ -693,6 +789,8 @@
       const val = getComputedStyle(document.documentElement).getPropertyValue('--tile-size').trim();
       return parseFloat(val) || 25;
     }
+
+    let currentLang = 'en';
     let currentLane = 'left';
     let currentEnemy = 'hog';
     let currentSpawnPos = 'outer';
@@ -700,110 +798,119 @@
 
     const buildingData = {
       cannon: {
-        name: 'Cannon',
+        nameEn: 'Cannon',
+        nameJa: '大砲',
         size: 3,
         range: 5.5,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/cannon.png',
-        desc: ''
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/cannon.png'
       },
       tesla: {
-        name: 'Tesla',
+        nameEn: 'Tesla',
+        nameJa: 'テスラ',
         size: 2,
         range: 5.5,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/tesla.png',
-        desc: ''
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/tesla.png'
       },
       bomb_tower: {
-        name: 'Bomb Tower',
+        nameEn: 'Bomb Tower',
+        nameJa: 'ボムタワー',
         size: 3,
         range: 6.0,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/bomb-tower.png',
-        desc: ''
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/bomb-tower.png'
       },
       inferno: {
-        name: 'Inferno Tower',
+        nameEn: 'Inferno Tower',
+        nameJa: 'インフェルノタワー',
         size: 3,
         range: 6.0,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/inferno-tower.png',
-        desc: ''
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/inferno-tower.png'
       },
       goblin_cage: {
-        name: 'Goblin Cage',
+        nameEn: 'Goblin Cage',
+        nameJa: 'ゴブリンの檻',
         size: 3,
         range: 0,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/goblin-cage.png',
-        desc: ''
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/goblin-cage.png'
       },
       tombstone: {
-        name: 'Tombstone',
+        nameEn: 'Tombstone',
+        nameJa: '墓石',
         size: 3,
         range: 0,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/tombstone.png',
-        desc: 'Spawns skeletons continuously to distract single-target win conditions.'
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/tombstone.png'
       },
       goblin_hut: {
-        name: 'Goblin Hut',
+        nameEn: 'Goblin Hut',
+        nameJa: 'ゴブリンの小屋',
         size: 3,
         range: 0,
-        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/goblin-hut.png',
-        desc: 'Spawns Spear Goblins continuously to chip and distract incoming win conditions.'
-      },
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/goblin-hut.png'
+      }
     };
 
     const enemyData = {
       hog: {
-        name: 'Hog Rider',
+        nameEn: 'Hog Rider',
+        nameJa: 'ホグライダー',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/hog-rider.png'
       },
       battle_ram: {
-        name: 'Battle Ram',
+        nameEn: 'Battle Ram',
+        nameJa: 'バトルラム',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/battle-ram.png'
       },
       minion_giant: {
-        name: 'Minion Giant',
+        nameEn: 'Minion Giant',
+        nameJa: 'メガガーゴイル / 大型飛行',
         type: 'air',
         img: 'https://cdn.royaleapi.com/static/img/cards-150/minion-giant.png'
       },
       golem: {
-        name: 'Golem',
+        nameEn: 'Golem',
+        nameJa: 'ゴーレム',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/golem.png'
       },
       skel_barrel: {
-        name: 'Skeleton Barrel',
+        nameEn: 'Skeleton Barrel',
+        nameJa: 'スケルトンバレル',
         type: 'air',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/skeleton-barrel.png'
       },
       giant: {
-        name: 'Giant',
+        nameEn: 'Giant',
+        nameJa: 'ジャイアント',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/giant.png'
       },
       rune_giant: {
-        name: 'Rune Giant',
+        nameEn: 'Rune Giant',
+        nameJa: 'ルーンジャイアント',
         type: 'ground',
         img: 'https://cdn.royaleapi.com/static/img/cards-150/rune-giant.png'
       },
       elixir_golem: {
-        name: 'Elixir Golem',
+        nameEn: 'Elixir Golem',
+        nameJa: 'エリクサーゴーレム',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/elixir-golem.png'
       },
       goblin_giant: {
-        name: 'Goblin Giant',
+        nameEn: 'Goblin Giant',
+        nameJa: 'ゴブリンジャイアント',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/goblin-giant.png'
       },
       electro_giant: {
-        name: 'Electro Giant',
+        nameEn: 'Electro Giant',
+        nameJa: 'エレクトロジャイアント',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/electro-giant.png'
       }
     };
 
-    // Giant・Golem系と同一ロジックを共有する大型タンクグループ
     const heavyTankKeys = ['giant', 'golem', 'rune_giant', 'elixir_golem', 'goblin_giant', 'electro_giant'];
 
     const board = document.getElementById('arenaBoard');
@@ -844,6 +951,70 @@
       }
     }
 
+    function updateStaticTexts() {
+      const isJa = currentLang === 'ja';
+      document.getElementById('uiSubtitle').textContent = isJa
+        ? '1マス単位でわかるクラロワ防衛施設・最適配置シミュレーター'
+        : 'Interactive Placement & Tile-by-Tile Defense Simulator';
+      document.getElementById('lblEnemy').textContent = isJa ? '相手の攻撃ユニット' : 'Enemy Win Condition';
+      document.getElementById('lblLane').textContent = isJa ? '攻められるレーン' : 'Attack Lane';
+      document.getElementById('btnLeft').textContent = isJa ? '左レーン' : 'Left Lane';
+      document.getElementById('btnRight').textContent = isJa ? '右レーン' : 'Right Lane';
+      document.getElementById('lblSpawn').textContent = isJa ? '出し位置（大外 / 内側）' : 'Enemy Spawn Position (Air / Path)';
+      document.getElementById('btnOuter').textContent = isJa ? '大外 (Outer)' : 'Outer Edge';
+      document.getElementById('btnInner').textContent = isJa ? '橋前・内側 (Inner)' : 'Inner Tile';
+      document.getElementById('lblDefense').textContent = isJa ? '自分の防衛施設' : 'Your Defense Building';
+
+      const guideSection = document.getElementById('guideSection');
+      if (isJa) {
+        guideSection.innerHTML = `
+          <h2>クラロワ防衛施設の配置ルール完全ガイド（4-4・4-3・3-4・センター配置）</h2>
+          <p>クラッシュ・ロワイヤルでは、防衛施設をわずか1マスずらすだけで両側のプリンセスタワーから同時に攻撃（クロスファイア）できたり、ホグライダーやスケルトンバレルのターゲット逸れを防いだりできます。</p>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>4-4 配置（基本の黄金位置）</h3>
+              <p>川から4マス下・攻め側タワーから4マス内側の基本配置です。ホグライダーやバトルラムを中央に大きく釣り出し、左右両方のプリンセスタワーの攻撃を当てながら処理できます。</p>
+            </div>
+            <div class="guide-card">
+              <h3>4-3 配置（大外・対空ユニット引き寄せ）</h3>
+              <p>基本位置から攻め側へ1マス寄せた配置です。スケルトンバレルの大外出しなど、通常の4-4位置ではタワーへ直行してしまうルートを確実に施設へ引き寄せます。</p>
+            </div>
+            <div class="guide-card">
+              <h3>3-4 配置（墓石・ゴブリンの小屋の高め配置）</h3>
+              <p>川から3マス下に1マス上げて置く配置です。横へずらさずに縦の距離を詰めることで、大外から飛んでくるスケルトンバレルを確実にタゲ取りしつつ、逆サイドからの攻めにも備えられます。</p>
+            </div>
+            <div class="guide-card">
+              <h3>センター配置（2×2テスラ専用）</h3>
+              <p>テスラは2×2マスのため、中央ラインに置くことで両サイドからの攻めに均等に対応できます。相手がどちらのレーンから攻めてくるか読めない場面でも安定します。</p>
+            </div>
+          </div>
+        `;
+      } else {
+        guideSection.innerHTML = `
+          <h2>Clash Royale Building Placement Guide (4-4, 4-3, 3-4 & Center Plants)</h2>
+          <p>In Clash Royale, shifting a defensive building by a single tile determines whether both Princess Towers engage the target or if a fast win condition bypasses your pull entirely.</p>
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>4-4 Plant (Standard Kill Zone)</h3>
+              <p>Placed 4 tiles below the river and 4 tiles from the attacking Princess Tower. Pulls Hog Rider and Battle Ram into the center kill zone so both Princess Towers deal simultaneous damage.</p>
+            </div>
+            <div class="guide-card">
+              <h3>4-3 Plant (Anti-Outer Edge Pull)</h3>
+              <p>Shifted 1 tile toward the attacking lane. Essential for pulling Outer Edge Skeleton Barrels and wide air pushes that would otherwise ignore a standard 4-4 placement.</p>
+            </div>
+            <div class="guide-card">
+              <h3>3-4 High Plant (Spawner Anti-Outer Edge)</h3>
+              <p>Placed 1 tile higher toward the river (Row 20) for Tombstone and Goblin Hut. Locks onto Outer Edge Skeleton Barrels without sacrificing opposite-lane coverage.</p>
+            </div>
+            <div class="guide-card">
+              <h3>True Center Plant (2x2 Tesla)</h3>
+              <p>Because Tesla has a 2x2 footprint, placing it on the center tiles covers symmetrical pushes from either lane while staying protected from spell value.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
     function updateView() {
       const tileSize = getTileSize();
       const defMarker = document.getElementById('defenseMarker');
@@ -854,8 +1025,11 @@
       const info = document.getElementById('infoText');
       const spawnGroup = document.getElementById('spawnGroup');
 
+      const isJa = currentLang === 'ja';
       const def = buildingData[currentDef];
       const enemy = enemyData[currentEnemy];
+      const defName = isJa ? def.nameJa : def.nameEn;
+      const enemyName = isJa ? enemy.nameJa : enemy.nameEn;
 
       if (enemy.type === 'air') {
         spawnGroup.style.opacity = '1';
@@ -867,73 +1041,87 @@
 
       let row = 21;
       let col;
+      let descText = '';
+      const laneWordJa = (currentLane === 'left') ? '左' : '右';
 
       if (currentDef === 'tesla') {
         if (currentEnemy === 'minion_giant') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 10;
-          def.desc = `<strong>Lane-Biased Pull (Anti-Minion Giant):</strong><br>
-          Shifted 2 tiles toward the ${currentLane} lane to securely agro the Minion Giant from both Outer Edge and Inner Tile routes.`;
+          descText = isJa
+            ? `<strong>攻め側寄せ配置（対大型飛行）:</strong><br>${laneWordJa}レーン側へ2マス寄せることで、大外・内側のどちらのルートから来ても確実にテスラへ引き寄せます。`
+            : `<strong>Lane-Biased Pull (Anti-Minion Giant):</strong><br>Shifted 2 tiles toward the ${currentLane} lane to securely agro from both Outer Edge and Inner Tile routes.`;
         } else if (currentEnemy === 'skel_barrel') {
           row = 21;
           col = (currentLane === 'left') ? 7 : 9;
-          def.desc = `<strong>Lane-Biased Plant (Anti-Skeleton Barrel):</strong><br>
-          Shifted 1 tile toward the ${currentLane} lane to securely agro the Skeleton Barrel from both Outer and Inner paths.`;
+          descText = isJa
+            ? `<strong>1マス寄せ配置（対スケルトンバレル）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出し・橋前出しのどちらのスケルトンバレルも確実にタゲを取ります。`
+            : `<strong>Lane-Biased Plant (Anti-Skeleton Barrel):</strong><br>Shifted 1 tile toward the ${currentLane} lane to securely agro the Skeleton Barrel from both Outer and Inner paths.`;
         } else {
           row = 21;
           col = 8;
-          def.desc = 'True Center Plant (Tiles 8-9). Covers pushes symmetrically from both lanes.';
+          descText = isJa
+            ? '<strong>センター配置（中央2×2）:</strong><br>左右どちらのレーンからの攻めにも均等に対応できるテスラの基本配置です。'
+            : '<strong>True Center Plant (Tiles 8-9):</strong><br>Covers pushes symmetrically from both lanes.';
         }
       } else if (currentDef === 'goblin_cage') {
         if (currentEnemy === 'hog') {
           row = 19;
           col = (currentLane === 'left') ? 2 : 13;
-          def.desc = `<strong>Lane-Front Plant (Anti-Hog):</strong><br>
-          Placed directly in front of the Princess Tower (Row 19). Intercepts the Hog Rider directly into immediate melee range.`;
+          descText = isJa
+            ? '<strong>タワー前配置（対ホグライダー）:</strong><br>プリンセスタワーの真正面（19行目）に置くことで、ホグライダーの進行を完全にブロックし檻破壊後のゴブリンで即座に処理します。'
+            : '<strong>Lane-Front Plant (Anti-Hog):</strong><br>Placed directly in front of the Princess Tower (Row 19). Intercepts the Hog Rider directly into immediate melee range.';
         } else if (currentEnemy === 'minion_giant') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
-          def.desc = `<strong>Deep Pull Plant (Anti-Minion Giant):</strong><br>
-          Placed 4 tiles from river (Row 21), shifted 1 tile outward to draw the Minion Giant into bilateral Princess Tower crossfire.`;
+          descText = isJa
+            ? '<strong>4-3 引き寄せ配置:</strong><br>川から4マス下・攻め側へ1マス寄せて配置し、両サイドのタワーの攻撃範囲へ引き込みます。'
+            : '<strong>Deep Pull Plant (Anti-Minion Giant):</strong><br>Placed 4 tiles from river (Row 21), shifted 1 tile outward to draw into bilateral Princess Tower crossfire.';
         } else if (heavyTankKeys.includes(currentEnemy)) {
-          // Giant, Golem, Rune Giant, Elixir Golem, Goblin Giant, Electro Giant
           row = 21;
           col = (currentLane === 'left') ? 8 : 7;
-          def.desc = `<strong>Lane-Biased Center Plant:</strong><br>
-          Placed 4 tiles from river, offset toward the attacking lane for consistent lock-on against heavy tanks.`;
+          descText = isJa
+            ? '<strong>逆サイド寄せ4-4配置（対大型タンク）:</strong><br>歩行速度の遅い大型ユニットを中央へ長く歩かせ、両タワーからの総ダメージを最大化します。'
+            : '<strong>Lane-Biased Center Plant:</strong><br>Placed 4 tiles from river, offset toward the opposite side to maximize walking distance and tower DPS against heavy tanks.';
         } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
-          def.desc = `<strong>Deep Pull Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>
-          Shifted 1 tile toward the ${currentLane} lane to securely agro the Skeleton Barrel spawned on the Outer Edge.`;
+          descText = isJa
+            ? `<strong>4-3 引き寄せ配置（スケルトンバレル大外対策）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出しのスケルトンバレルを確実に檻へ誘導します。`
+            : `<strong>Deep Pull Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>Shifted 1 tile toward the ${currentLane} lane to securely agro the Skeleton Barrel spawned on the Outer Edge.`;
         } else {
-          // Battle Ram, Skeleton Barrel (Inner Tile)
           row = 21;
           col = (currentLane === 'left') ? 7 : 8;
-          def.desc = `<strong>Center Kill Zone (Anti-${enemy.name}):</strong><br>
-          Standard 4-4 plant. Pulls ${enemy.name} into the mutual Princess Tower crossfire zone.`;
+          descText = isJa
+            ? `<strong>基本の 4-4 配置（対${enemyName}）:</strong><br>左右両方のプリンセスタワーの射程内に引き込み、最小コストで防衛できる基本配置です。`
+            : `<strong>Center Kill Zone (Anti-${enemyName}):</strong><br>Standard 4-4 plant. Pulls ${enemyName} into the mutual Princess Tower crossfire zone.`;
         }
       } else {
         // 通常3x3施設 (Cannon, Bomb Tower, Inferno, Tombstone, Goblin Hut)
         if (currentEnemy === 'minion_giant') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
-          def.desc = `Deep 4-3 plant shifted 1 tile outward against Minion Giant. Successfully agroes from both Outer and Inner routes under dual tower DPS.`;
+          descText = isJa
+            ? '<strong>4-3 引き寄せ配置:</strong><br>攻め側へ1マス寄せることで、大外・内側の両ルートから確実に施設へターゲットを取ります。'
+            : '<strong>Deep 4-3 Plant:</strong><br>Shifted 1 tile outward to agro from both Outer and Inner routes under dual tower DPS.';
         } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer' && (currentDef === 'tombstone' || currentDef === 'goblin_hut')) {
           row = 20;
           col = (currentLane === 'left') ? 7 : 8;
-          def.desc = `<strong>3-4 High Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>
-          Shifted 1 tile up toward the river so Outer Edge Skeleton Barrels reliably lock onto the spawner without shifting laterally.`;
+          descText = isJa
+            ? `<strong>3-4 高め配置（${defName}・大外対策）:</strong><br>横にはずらさず川側へ1マス上げることで、大外出しのスケルトンバレルを確実にタゲ取りしつつ逆サイドへの影響を抑えます。`
+            : `<strong>3-4 High Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>Shifted 1 tile up toward the river so Outer Edge Skeleton Barrels reliably lock onto the spawner without shifting laterally.`;
         } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
-          def.desc = `<strong>4-3 Pull Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>
-          Shifted 1 tile toward the ${currentLane} lane so Outer Edge Skeleton Barrels reliably lock onto the building.`;
+          descText = isJa
+            ? `<strong>4-3 引き寄せ配置（スケルトンバレル大外対策）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出しのスケルトンバレルがタワーへ直行するのを防ぎます。`
+            : `<strong>4-3 Pull Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>Shifted 1 tile toward the ${currentLane} lane so Outer Edge Skeleton Barrels reliably lock onto the building.`;
         } else {
-          // Hog, Battle Ram, Skeleton Barrel (Inner Tile)
           row = 21;
           col = (currentLane === 'left') ? 7 : 8;
-          def.desc = `<strong>Optimal 4-4 plant.</strong> Pulls ${enemy.name} into the center kill zone while allowing both Princess Towers to assist.`;
+          descText = isJa
+            ? `<strong>基本の 4-4 配置（対${enemyName}）:</strong><br>両側のプリンセスタワーの攻撃を同時に当てられる最も安定した基本配置です。`
+            : `<strong>Optimal 4-4 Plant:</strong><br>Pulls ${enemyName} into the center kill zone while allowing both Princess Towers to assist.`;
         }
       }
 
@@ -978,14 +1166,24 @@
       enemyMarker.style.top = `${enemyRow * tileSize}px`;
       enemyImg.src = enemy.img;
 
-      const laneName = (currentLane === 'left') ? 'Left Lane' : 'Right Lane';
-      const posText = (enemy.type === 'air') ? ` [${currentSpawnPos === 'outer' ? 'Outer Edge' : 'Inner Tile'}]` : '';
-      info.innerHTML = `<strong>${laneName}${posText} vs ${enemy.name}</strong>
-      <strong>${def.name} (${def.size}x${def.size})</strong>
-      ${def.desc}<br><br>
-      Positioning tailored for <strong>${enemy.name}</strong>.`;
+      const laneName = isJa
+        ? (currentLane === 'left' ? '左レーン' : '右レーン')
+        : (currentLane === 'left' ? 'Left Lane' : 'Right Lane');
+      const posText = (enemy.type === 'air')
+        ? (isJa
+          ? ` [${currentSpawnPos === 'outer' ? '大外出し' : '内側出し'}]`
+          : ` [${currentSpawnPos === 'outer' ? 'Outer Edge' : 'Inner Tile'}]`)
+        : '';
 
-      // 配置名バッジの自動判定・表示
+      info.innerHTML = isJa
+        ? `<strong>${laneName}${posText} vs ${enemyName}</strong>
+           <strong>${defName} (${def.size}×${def.size}マス)</strong>
+           ${descText}`
+        : `<strong>${laneName}${posText} vs ${enemyName}</strong>
+           <strong>${defName} (${def.size}x${def.size})</strong>
+           ${descText}<br><br>
+           Positioning tailored for <strong>${enemyName}</strong>.`;
+
       const plantBadge = document.getElementById('plantBadge');
       if (plantBadge) {
         let label = '4-4';
@@ -1009,7 +1207,6 @@
         plantBadge.textContent = label;
       }
 
-      // 誘導ルート点線の座標計算（敵の中心 -> 防衛建物の中心）
       const agroLine = document.getElementById('agroLine');
       if (agroLine) {
         const startX = (enemyCol + 1.1) * tileSize;
@@ -1022,6 +1219,14 @@
         agroLine.setAttribute('x2', endX);
         agroLine.setAttribute('y2', endY);
       }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      updateStaticTexts();
+      updateView();
     }
 
     function setLane(lane) {
@@ -1056,6 +1261,7 @@
       updateView();
     }
 
+    updateStaticTexts();
     updateView();
   </script>
 </body>
