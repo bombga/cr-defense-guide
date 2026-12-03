@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Counter Hog Rider | 対ホグライダー防衛施設配置ガイド</title>
+  <meta name="description"
+    content="Complete Clash Royale building placement guide against Hog Rider (4-4 plant, Goblin Cage bridge block, Cannon & Tesla timings). クラロワのホグライダーに対する大砲・テスラ・ゴブリンの檻の最適配置解説。">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0c101a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.28), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 860px; width: 100%; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .back-btn:hover { background: #334155; }
+    .lang-switch {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    article {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.9rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .lead { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin: 24px 0 10px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; }
+    .tip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .tip-box strong { color: #fde047; display: block; margin-bottom: 6px; }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links a {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { border-color: #38bdf8; color: #fff; }
+    @media (max-width: 640px) {
+      article { padding: 20px; }
+      .nav-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" id="btnBack">← Back to Simulator</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article id="contentArea"></article>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      const isJa = lang === 'ja';
+      document.getElementById('btnBack').textContent = isJa ? '← シミュレーターに戻る' : '← Back to Simulator';
+
+      document.getElementById('contentArea').innerHTML = isJa ? `
+        <h1>対ホグライダー（Hog Rider）防衛施設の最適配置ガイド</h1>
+        <p class="lead">4エリクサーで高速突進してくるホグライダーを、最小コストかつタワーダメージゼロで完封するための施設配置ルールを解説します。</p>
+
+        <h2>1. 基本の「4-4 配置」（大砲・ボムタワー・インフェルノ）</h2>
+        <p>ホグライダー防衛の黄金位置は、川から4マス下・攻め側プリンセスタワーから4マス内側の<strong>「4-4配置」</strong>です。この位置に置くことで、ホグライダーをアリーナ中央まで大きく迂回させ、左右両方のプリンセスタワーの攻撃を同時に当てることができます。</p>
+        <p>特に3エリクサーの<strong>大砲（Cannon）</strong>を4-4に置くと、エリアド（エリクサーアドバンテージ）を+1取りながらホグライダーを完封可能です。橋を渡りきった瞬間に反応して置けば、相手がファイアボールやアースクエイクを撃ってもタワーへの到着を大幅に遅らせられます。</p>
+
+        <h2>2. 2×2 テスラの「センター配置」</h2>
+        <p>テスラは他の建物と異なり<strong>2×2マス</strong>のサイズを持っています。中央ライン（8-9列目、川から4マス下）のセンター配置に置くことで、左右どちらの橋からホグライダーが来ても確実にターゲットを取りつつ、両サイドのタワーの援護を受けられます。</p>
+
+        <h2>3. ゴブリンの檻（Goblin Cage）の「タワー前配置」</h2>
+        <p>ゴブリンの檻を使う場合、あえて中央に引っ張らず<strong>プリンセスタワーの真正面（19行目）</strong>に置く「タワー前配置」が非常に強力です。ホグライダーの進路を物理的に塞ぎ、檻が壊れた瞬間に飛び出すゴブリンブロウラーが最短距離で殴り続けるため、カウンターの形を即座に作れます。</p>
+
+        <div class="tip-box">
+          <strong>実戦でのワンポイント（置き遅れ対策）</strong>
+          相手がホグライダーを橋前の端に最速出ししてきた場合、4-4配置が1テンポ遅れるとタワーへ直行することがあります。その場合は1マス攻め側へ寄せた「4-3配置」に切り替えると確実に引き寄せられます。
+        </div>
+
+        <div class="nav-links">
+          <a href="skeleton-barrel.html">次へ：対スケルトンバレル（3-4 / 4-3配置）ガイド →</a>
+          <a href="golem-giant.html">対ゴーレム・ジャイアント大型タンク防衛ガイド →</a>
+          <a href="tesla-guide.html">2×2 テスラ完全配置ガイド →</a>
+          <a href="index.html">インタラクティブ配置シミュレーターを使う →</a>
+        </div>
+      ` : `
+        <h1>How to Counter Hog Rider: Optimal Building Placements</h1>
+        <p class="lead">Master the exact tile placements to shut down 4-Elixir Hog Rider pushes with zero tower damage and positive Elixir trades.</p>
+
+        <h2>1. The Standard 4-4 Plant (Cannon, Bomb Tower & Inferno)</h2>
+        <p>The gold standard against Hog Rider is the <strong>4-4 plant</strong> (4 tiles below the river, 4 tiles from the attacking Princess Tower). This pulls the Hog Rider deep into the center kill zone so both Princess Towers engage simultaneously.</p>
+        <p>Using a 3-Elixir <strong>Cannon</strong> in the 4-4 spot secures a clean +1 Elixir trade without needing extra support troops, while also spreading out your defense against Fireball or Earthquake.</p>
+
+        <h2>2. True Center Plant for 2x2 Tesla</h2>
+        <p>Because Tesla has a compact <strong>2x2 footprint</strong>, placing it on the true center tiles (4 tiles below the river) pulls Hog Riders from either bridge while keeping the building safe from preemptive spells.</p>
+
+        <h2>3. Lane-Front Block with Goblin Cage</h2>
+        <p>Instead of pulling to the center, placing <strong>Goblin Cage</strong> directly in front of the Princess Tower (Row 19) physically blocks the Hog Rider's path. Once the cage breaks, the Goblin Brawler immediately engages in melee range and sets up a strong counterpush.</p>
+
+        <div class="tip-box">
+          <strong>Pro Tip: Preventing Bridge-Bypass</strong>
+          If you react slightly late to a Hog Rider dropped on the outer bridge tile, shift your 3x3 building 1 tile toward the attacking lane (4-3 plant) to guarantee agro.
+        </div>
+
+        <div class="nav-links">
+          <a href="skeleton-barrel.html">Next: Skeleton Barrel (3-4 & 4-3 Plant) Guide →</a>
+          <a href="golem-giant.html">Golem & Giant Heavy Tank Defense Guide →</a>
+          <a href="tesla-guide.html">Complete 2x2 Tesla Placement Guide →</a>
+          <a href="index.html">Open Interactive Placement Simulator →</a>
+        </div>
+      `;
+    }
+    setLang('en');
+  </script>
+</body>
+
+</html>

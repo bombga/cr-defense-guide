@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Counter Skeleton Barrel | 対スケルトンバレル（大外・内側）防衛配置ガイド</title>
+  <meta name="description"
+    content="Learn how to pull Outer Edge and Inner Tile Skeleton Barrels in Clash Royale using 4-3 and 3-4 High Tombstone / Goblin Hut placements. クラロワのスケルトンバレル大外出しに対する3-4・4-3配置解説。">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0c101a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.28), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 860px; width: 100%; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .back-btn:hover { background: #334155; }
+    .lang-switch {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    article {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.9rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .lead { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin: 24px 0 10px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; }
+    .tip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .tip-box strong { color: #fde047; display: block; margin-bottom: 6px; }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links a {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { border-color: #38bdf8; color: #fff; }
+    @media (max-width: 640px) {
+      article { padding: 20px; }
+      .nav-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" id="btnBack">← Back to Simulator</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article id="contentArea"></article>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      const isJa = lang === 'ja';
+      document.getElementById('btnBack').textContent = isJa ? '← シミュレーターに戻る' : '← Back to Simulator';
+
+      document.getElementById('contentArea').innerHTML = isJa ? `
+        <h1>対スケルトンバレル（Skeleton Barrel）防衛配置ガイド</h1>
+        <p class="lead">スケルトンバレルは「大外出し（Outer Edge）」か「内側出し（Inner Tile）」かで飛行ルートが変わるため、出し位置に合わせた1マスの調整が勝敗を分けます。</p>
+
+        <h2>1. 内側出し（Inner Tile）には基本の「4-4 配置」</h2>
+        <p>相手が橋の近く（内側ルート）からスケルトンバレルを出してきた場合は、通常の<strong>4-4配置</strong>で問題なく中央へ引き寄せられます。両側のプリンセスタワーの矢で風船を割り、落下したスケルトンも中央で安全に処理できます。</p>
+
+        <h2>2. 大外出し（Outer Edge）には「4-3 配置」（大砲・ボムタワー・檻）</h2>
+        <p>上級者がよく使う<strong>大外出し</strong>のスケルトンバレルは、通常の4-4配置では視認範囲外となりタワーへ直行してしまいます。大砲・ボムタワー・インフェルノ・ゴブリンの檻を使う場合は、攻め側レーンへ1マス寄せた<strong>「4-3配置」</strong>にすることで確実にターゲットを奪えます。</p>
+
+        <h2>3. 墓石・ゴブリンの小屋専用の「3-4 高め配置」</h2>
+        <p><strong>墓石（Tombstone）</strong>や<strong>ゴブリンの小屋（Goblin Hut）</strong>などの生成系施設を使う場合は、横へずらすのではなく川側へ1マス上げた<strong>「3-4配置（20行目）」</strong>が最適です。</p>
+        <p>横の位置（列）を変えずに縦を1マス上げることで、大外から飛んでくるスケルトンバレルのターゲットを確実に吸い寄せつつ、逆サイドからの攻めに対する防衛バランスも崩さずに済みます。</p>
+
+        <div class="tip-box">
+          <strong>覚えておきたい使い分け</strong>
+          ・大砲 / ボムタワー / 檻 → 大外バレルには横へ1マス寄せる「4-3」<br>
+          ・墓石 / ゴブリンの小屋 → 大外バレルには上へ1マス上げる「3-4」
+        </div>
+
+        <div class="nav-links">
+          <a href="hog-rider.html">前へ：対ホグライダー防衛施設配置ガイド →</a>
+          <a href="golem-giant.html">次へ：対ゴーレム・ジャイアント大型タンク防衛ガイド →</a>
+          <a href="tesla-guide.html">2×2 テスラ完全配置ガイド →</a>
+          <a href="index.html">インタラクティブ配置シミュレーターを使う →</a>
+        </div>
+      ` : `
+        <h1>How to Counter Skeleton Barrel: Outer Edge vs Inner Tile</h1>
+        <p class="lead">Skeleton Barrel changes its flight path depending on whether it is spawned on the Outer Edge or Inner Tile. Adjusting your plant by 1 tile prevents costly tower connections.</p>
+
+        <h2>1. Inner Tile Spawns: Standard 4-4 Plant</h2>
+        <p>When a Skeleton Barrel is deployed near the bridge on the inner path, a standard <strong>4-4 plant</strong> easily pulls the barrel into the center kill zone under dual Princess Tower fire.</p>
+
+        <h2>2. Outer Edge Spawns: 4-3 Pull Plant (Cannon, Bomb Tower, Cage)</h2>
+        <p>An <strong>Outer Edge</strong> Skeleton Barrel flies wide along the arena wall and will completely ignore a standard 4-4 building. Shift your Cannon, Bomb Tower, Inferno, or Goblin Cage 1 tile toward the attacking lane (<strong>4-3 plant</strong>) to lock onto the barrel reliably.</p>
+
+        <h2>3. Tombstone & Goblin Hut: The 3-4 High Plant</h2>
+        <p>For spawner buildings like <strong>Tombstone</strong> and <strong>Goblin Hut</strong>, shifting 1 tile higher toward the river (<strong>3-4 plant / Row 20</strong>) is superior to shifting laterally.</p>
+        <p>Moving 1 tile up intercepts Outer Edge Skeleton Barrels while preserving symmetric coverage against opposite-lane pressure.</p>
+
+        <div class="tip-box">
+          <strong>Quick Rule of Thumb</strong>
+          • Cannon / Bomb Tower / Cage vs Outer Barrel → Shift laterally to <strong>4-3</strong><br>
+          • Tombstone / Goblin Hut vs Outer Barrel → Shift upward to <strong>3-4</strong>
+        </div>
+
+        <div class="nav-links">
+          <a href="hog-rider.html">Prev: How to Counter Hog Rider →</a>
+          <a href="golem-giant.html">Next: Golem & Giant Heavy Tank Guide →</a>
+          <a href="tesla-guide.html">Complete 2x2 Tesla Placement Guide →</a>
+          <a href="index.html">Open Interactive Placement Simulator →</a>
+        </div>
+      `;
+    }
+    setLang('en');
+  </script>
+</body>
+
+</html>

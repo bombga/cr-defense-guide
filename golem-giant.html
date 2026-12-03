@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Counter Golem & Giant | 対ゴーレム・ジャイアント大型タンク防衛配置ガイド</title>
+  <meta name="description"
+    content="Optimal Clash Royale building placement guide against heavy tanks (Golem, Giant, Electro Giant, Goblin Giant, Elixir Golem, Rune Giant). クラロワの大型タンクに対する4-4配置と逆サイド寄せ配置の解説。">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0c101a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.28), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 860px; width: 100%; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .back-btn:hover { background: #334155; }
+    .lang-switch {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    article {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.9rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .lead { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin: 24px 0 10px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; }
+    .tip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .tip-box strong { color: #fde047; display: block; margin-bottom: 6px; }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links a {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { border-color: #38bdf8; color: #fff; }
+    @media (max-width: 640px) {
+      article { padding: 20px; }
+      .nav-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" id="btnBack">← Back to Simulator</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article id="contentArea"></article>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      const isJa = lang === 'ja';
+      document.getElementById('btnBack').textContent = isJa ? '← シミュレーターに戻る' : '← Back to Simulator';
+
+      document.getElementById('contentArea').innerHTML = isJa ? `
+        <h1>対ゴーレム・ジャイアント大型タンク防衛配置ガイド</h1>
+        <p class="lead">ジャイアント・ゴーレム・エレクトロジャイアントなどの高HP大型ユニットを中央へ長く歩かせ、両タワーの火力で溶かし切る配置セオリーを解説します。</p>
+
+        <h2>1. 大型タンク防衛の基本は「4-4 クロスファイア配置」</h2>
+        <p>ジャイアント・ゴーレム・ゴブリンジャイアント・エリクサーゴーレム・ルーンジャイアントは移動速度が遅く、HPが非常に高いのが特徴です。防衛施設を<strong>4-4配置</strong>（川から4マス下）に置くことで、橋を渡った大型ユニットを中央へ斜めに大きく歩かせ、左右両方のプリンセスタワーから同時に攻撃を浴びせることができます。</p>
+
+        <h2>2. ゴブリンの檻の「逆サイド寄せ 4-4 配置（4-4 Opp）」</h2>
+        <p>ゴブリンの檻で大型タンクを受ける際は、攻められている側とは<strong>反対側へ1マス寄せた4-4配置（4-4 Opp）</strong>が有効です。歩行距離を限界まで引き延ばすことで、檻が壊れてゴブリンブロウラーが飛び出すまでの時間稼ぎとタワーダメージを最大化できます。</p>
+
+        <h2>3. 対エレクトロジャイアント（Electro Giant）の注意点</h2>
+        <p>エレクトロジャイアントは周囲に反射ダメージの電撃フィールドを持っています。大砲やインフェルノタワーを使う場合は、<strong>射程（5.5〜6.0マス）を活かして電撃範囲の外から攻撃できる4-4位置</strong>に置くことが絶対条件です。近すぎる位置に置くと施設が一瞬で溶かされてしまいます。</p>
+
+        <div class="tip-box">
+          <strong>大型タンク防衛の鉄則</strong>
+          後衛ユニット（ネクロマンサーやライトニングドラゴンなど）が後ろにつく前に、<strong>施設を先に置いておいて2周目の施設を回す準備をする</strong>と、ヘビーデッキ相手でも防衛が安定します。
+        </div>
+
+        <div class="nav-links">
+          <a href="skeleton-barrel.html">前へ：対スケルトンバレル（3-4 / 4-3配置）ガイド →</a>
+          <a href="tesla-guide.html">次へ：2×2 テスラ完全配置ガイド →</a>
+          <a href="hog-rider.html">対ホグライダー防衛施設配置ガイド →</a>
+          <a href="index.html">インタラクティブ配置シミュレーターを使う →</a>
+        </div>
+      ` : `
+        <h1>How to Counter Golem, Giant & Heavy Tanks</h1>
+        <p class="lead">Learn how to maximize walking distance and bilateral Princess Tower crossfire against high-HP tanks like Giant, Golem, and Electro Giant.</p>
+
+        <h2>1. Standard 4-4 Crossfire Plant</h2>
+        <p>Heavy tanks (Giant, Golem, Goblin Giant, Elixir Golem, Rune Giant) move slowly and rely on support troops behind them. Placing your 3x3 building in the <strong>4-4 position</strong> forces the tank to walk diagonally across the center kill zone while taking simultaneous fire from both Princess Towers.</p>
+
+        <h2>2. Opposite-Offset 4-4 Plant with Goblin Cage</h2>
+        <p>When defending heavy tanks with <strong>Goblin Cage</strong>, shifting 1 tile toward the opposite lane (<strong>4-4 Opp</strong>) stretches the tank's path to the absolute limit, giving your towers maximum time to chip down HP before the Goblin Brawler spawns.</p>
+
+        <h2>3. Countering Electro Giant Safely</h2>
+        <p>Electro Giant's zap aura punishes anything inside its melee radius. Always place ranged buildings like Cannon (5.5 tiles) or Inferno Tower (6.0 tiles) in the <strong>4-4 spot</strong> so they melt the Electro Giant from outside its stun aura.</p>
+
+        <div class="tip-box">
+          <strong>Key Macro Tip vs Beatdown</strong>
+          Pre-plant your building in the 4-4 position as soon as the opponent drops a Golem in the back so you can cycle back to a second building before their full push crosses the bridge.
+        </div>
+
+        <div class="nav-links">
+          <a href="skeleton-barrel.html">Prev: Skeleton Barrel Placement Guide →</a>
+          <a href="tesla-guide.html">Next: Complete 2x2 Tesla Placement Guide →</a>
+          <a href="hog-rider.html">How to Counter Hog Rider →</a>
+          <a href="index.html">Open Interactive Placement Simulator →</a>
+        </div>
+      `;
+    }
+    setLang('en');
+  </script>
+</body>
+
+</html>

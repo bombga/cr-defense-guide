@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2x2 Tesla Placement Guide | クラロワ2×2テスラ完全配置ガイド</title>
+  <meta name="description"
+    content="Master 2x2 Tesla placements in Clash Royale: True Center plant, 1-tile shift vs Skeleton Barrel, and 2-tile pull vs air tanks. クラロワのテスラ（2×2マス）のセンター配置と1マス寄せ配置を徹底解説。">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0c101a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.28), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 860px; width: 100%; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .back-btn:hover { background: #334155; }
+    .lang-switch {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    article {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.9rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .lead { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin: 24px 0 10px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; }
+    .tip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .tip-box strong { color: #fde047; display: block; margin-bottom: 6px; }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links a {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { border-color: #38bdf8; color: #fff; }
+    @media (max-width: 640px) {
+      article { padding: 20px; }
+      .nav-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" id="btnBack">← Back to Simulator</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article id="contentArea"></article>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      const isJa = lang === 'ja';
+      document.getElementById('btnBack').textContent = isJa ? '← シミュレーターに戻る' : '← Back to Simulator';
+
+      document.getElementById('contentArea').innerHTML = isJa ? `
+        <h1>2×2 テスラ（Tesla）完全配置ガイド</h1>
+        <p class="lead">クラロワで唯一「2×2マス」のサイズを持ち、地中に潜っている間は呪文を受け付けないテスラ特有の配置テクニックを解説します。</p>
+
+        <h2>1. 基本の「センター配置（True Center）」</h2>
+        <p>他の建物が3×3マスであるのに対し、テスラは<strong>2×2マス</strong>のため、アリーナの中央線（8-9列目・川から4マス下）に左右対称に配置できます。</p>
+        <p>このセンター配置に置いておけば、相手が左・右のどちらのレーンからホグライダーやジャイアントを出しても同じ距離で反応し、なおかつプリンセスタワーと離れているためライトニングやファイアボールで同時に巻き込まれません。</p>
+
+        <h2>2. 対スケルトンバレルの「1マス寄せ配置」</h2>
+        <p>スケルトンバレルが相手の場合、センター配置のままだと大外出しされた際にターゲットが外れることがあります。攻め側レーンへ<strong>1マス寄せた位置</strong>に置くことで、大外・内側のどちらのルートから来ても確実にテスラへ引き寄せられます。</p>
+
+        <h2>3. 対大型飛行ユニットの「2マス寄せ配置」</h2>
+        <p>ラヴァハウンドや大型飛行ユニットなど、壁際（大外）を飛んでくる空ユニットに対しては、攻め側へ<strong>2マス寄せた位置</strong>まで引き寄せることで、両サイドのタワーの攻撃範囲内へ確実に誘導できます。</p>
+
+        <div class="tip-box">
+          <strong>テスラならではの強み</strong>
+          地中待機中はポイズン・ファイアボール・ライトニングなどの呪文ダメージを一切受けないため、エリクサーが溢れそうなときの「先置き防衛」として最もリスクの低い施設です。
+        </div>
+
+        <div class="nav-links">
+          <a href="golem-giant.html">前へ：対ゴーレム・ジャイアント大型タンク防衛ガイド →</a>
+          <a href="hog-rider.html">対ホグライダー防衛施設配置ガイド →</a>
+          <a href="skeleton-barrel.html">対スケルトンバレル（3-4 / 4-3配置）ガイド →</a>
+          <a href="index.html">インタラクティブ配置シミュレーターを使う →</a>
+        </div>
+      ` : `
+        <h1>Complete 2x2 Tesla Placement Guide</h1>
+        <p class="lead">Unlike 3x3 buildings, Tesla occupies a unique 2x2 footprint and hides underground immune to spells. Learn when to use True Center vs 1-tile and 2-tile shifts.</p>
+
+        <h2>1. True Center Plant (Tiles 8-9)</h2>
+        <p>Because Tesla is <strong>2x2 tiles</strong>, it fits symmetrically across the exact center line (4 tiles below the river). This allows a single pre-planted Tesla to cover both lanes equally while denying spell value around your Princess Towers.</p>
+
+        <h2>2. 1-Tile Lane Shift vs Skeleton Barrel</h2>
+        <p>Against Skeleton Barrel, a True Center Tesla can miss wide Outer Edge spawns. Shifting Tesla <strong>1 tile toward the attacking lane</strong> guarantees agro from both Outer Edge and Inner Tile paths.</p>
+
+        <h2>3. 2-Tile Pull vs Wide Air Units</h2>
+        <p>Against wide-pathed air win conditions flying along the arena border, shifting Tesla <strong>2 tiles toward the attacking lane</strong> ensures a clean pull into bilateral Princess Tower crossfire.</p>
+
+        <div class="tip-box">
+          <strong>Why Pre-Planting Tesla Works</strong>
+          While underground, Tesla cannot be damaged by Fireball, Poison, or Lightning, making it the safest building to cycle in the center when approaching 10 Elixir.
+        </div>
+
+        <div class="nav-links">
+          <a href="golem-giant.html">Prev: Golem & Giant Heavy Tank Guide →</a>
+          <a href="hog-rider.html">How to Counter Hog Rider →</a>
+          <a href="skeleton-barrel.html">Skeleton Barrel Placement Guide →</a>
+          <a href="index.html">Open Interactive Placement Simulator →</a>
+        </div>
+      `;
+    }
+    setLang('en');
+  </script>
+</body>
+
+</html>

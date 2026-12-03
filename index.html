@@ -502,6 +502,33 @@
       margin-bottom: 6px;
     }
 
+    .subpage-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .subpage-links a {
+      display: block;
+      background: rgba(30, 58, 138, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #e0f2fe;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .subpage-links a:hover {
+      background: rgba(37, 99, 235, 0.45);
+      border-color: #7dd3fc;
+    }
+
     /* アフィリエイト（おすすめ周辺機器）セクション */
     .gear-section {
       margin-top: 24px;
@@ -640,6 +667,7 @@
       }
 
       .guide-grid,
+      .subpage-links,
       .gear-grid {
         grid-template-columns: 1fr;
       }
@@ -1099,6 +1127,12 @@
               <p>テスラは2×2マスのため、中央ラインに置くことで両サイドからの攻めに均等に対応できます。相手がどちらのレーンから攻めてくるか読めない場面でも安定します。</p>
             </div>
           </div>
+          <div class="subpage-links">
+            <a href="hog-rider.html">📖 対ホグライダー防衛施設配置ガイドを読む →</a>
+            <a href="skeleton-barrel.html">📖 対スケルトンバレル（3-4 / 4-3配置）ガイドを読む →</a>
+            <a href="golem-giant.html">📖 対ゴーレム・ジャイアント大型タンクガイドを読む →</a>
+            <a href="tesla-guide.html">📖 2×2 テスラ完全配置ガイドを読む →</a>
+          </div>
         `;
       } else {
         guideSection.innerHTML = `
@@ -1121,6 +1155,12 @@
               <h3>True Center Plant (2x2 Tesla)</h3>
               <p>Because Tesla has a 2x2 footprint, placing it on the center tiles covers symmetrical pushes from either lane while staying protected from spell value.</p>
             </div>
+          </div>
+          <div class="subpage-links">
+            <a href="hog-rider.html">📖 Read: How to Counter Hog Rider Guide →</a>
+            <a href="skeleton-barrel.html">📖 Read: Skeleton Barrel (3-4 & 4-3) Guide →</a>
+            <a href="golem-giant.html">📖 Read: Golem & Giant Heavy Tank Guide →</a>
+            <a href="tesla-guide.html">📖 Read: Complete 2x2 Tesla Placement Guide →</a>
           </div>
         `;
       }
