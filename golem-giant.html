@@ -115,9 +115,112 @@
       font-weight: 600;
     }
     .nav-links a:hover { border-color: #38bdf8; color: #fff; }
-    @media (max-width: 640px) {
-      article { padding: 20px; }
-      .nav-links { grid-template-columns: 1fr; }
+
+    /* アフィリエイト（おすすめ周辺機器）セクション */
+    .gear-section {
+      margin-top: 24px;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 22px 28px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .gear-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+      padding-bottom: 8px;
+      gap: 10px;
+    }
+    .gear-header h2 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.25rem;
+      color: #fde047;
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+    .pr-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .gear-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gear-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .gear-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .gear-card h3 {
+      font-size: 0.98rem;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .gear-card p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #94a3b8;
+      margin-bottom: 0;
+    }
+    .gear-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: opacity 0.2s;
+    }
+    .gear-btn:hover { opacity: 0.9; }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    footer a { color: #94a3b8; text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      article, .gear-section { padding: 20px; }
+      .nav-links, .gear-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -133,9 +236,92 @@
     </div>
 
     <article id="contentArea"></article>
+
+    <section class="gear-section" id="gearSection"></section>
+
+    <footer>
+      This material is unofficial and is not endorsed by Supercell. For more information see <a
+        href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">Supercell's Fan Content
+        Policy</a>.
+    </footer>
   </div>
 
   <script>
+    function renderGear(isJa) {
+      const gearSection = document.getElementById('gearSection');
+      gearSection.innerHTML = isJa ? `
+        <div class="gear-header">
+          <h2>1マスの置きミスを防ぐおすすめプレイ環境</h2>
+          <span class="pr-badge">PR / 広告</span>
+        </div>
+        <p>4-4や3-4などの精密なタイル配置を安定させるには、画面の滑りやすさと端末の固定環境が重要です。</p>
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">操作精度アップ</span>
+              <h3>アンチグレア保護フィルム</h3>
+              <p>指の引っかかりや反射を抑え、乾燥・手汗に関わらず常に一定のスピードでスワイプ配置できます。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmobile123%2F417%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">誤タップ防止</span>
+              <h3>超薄型ゲーミング指サック</h3>
+              <p>連戦時の画面の摩擦ブレを防ぎ、咄嗟の防衛施設や呪文を1マス単位で正確に置けます。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fapnshop%2Ffinger-stall-gin%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">両手操作の安定</span>
+              <h3>角度調整タブレットスタンド</h3>
+              <p>iPadやスマホをベストな角度でしっかり固定し、両手での高速カード出しと視認性を両立します。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-stn035%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+        </div>
+      ` : `
+        <div class="gear-header">
+          <h2>Recommended Gear for Pixel-Perfect Placements</h2>
+          <span class="pr-badge">Ad / Affiliate</span>
+        </div>
+        <p>Eliminate misclicks on 4-4 and 3-4 tile placements with consistent screen glide and a stable viewing setup.</p>
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Smooth Glide</span>
+              <h3>Matte Anti-Glare Screen Protector</h3>
+              <p>Reduces finger friction and glare so every drag-and-drop placement lands on the exact tile you intend.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmobile123%2F417%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Zero Misclicks</span>
+              <h3>Ultra-Thin Gaming Finger Sleeves</h3>
+              <p>Prevents sweat drag during intense overtime defenses for crisp, reliable spell and building drops.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fapnshop%2Ffinger-stall-gin%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Stable Setup</span>
+              <h3>Adjustable Tablet & Phone Stand</h3>
+              <p>Holds your iPad or phone at an ergonomic angle for fast two-handed play without neck strain.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-stn035%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+        </div>
+      `;
+    }
+
     function setLang(lang) {
       document.getElementById('langEn').classList.toggle('active', lang === 'en');
       document.getElementById('langJa').classList.toggle('active', lang === 'ja');
@@ -191,6 +377,7 @@
           <a href="index.html">Open Interactive Placement Simulator →</a>
         </div>
       `;
+      renderGear(isJa);
     }
     setLang('en');
   </script>
