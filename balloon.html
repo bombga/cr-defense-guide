@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Counter Balloon | 対バルーン（エアバルーン）防衛施設配置ガイド</title>
+  <meta name="description"
+    content="Complete Clash Royale building placement guide against Balloon (4-3 pull vs Outer Edge, 3-3 high plant, Tesla & Inferno Tower timings). クラロワのエアバルーンに対するテスラ・インフェルノタワー・大砲の最適配置解説。">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lilita+One&family=Noto+Sans+JP:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0c101a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.28), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      line-height: 1.75;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 860px; width: 100%; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .back-btn:hover { background: #334155; }
+    .lang-switch {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #2563eb; color: #fff; }
+    article {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+    h1 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.9rem;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .lead { color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px; }
+    h2 {
+      font-size: 1.2rem;
+      color: #38bdf8;
+      margin: 24px 0 10px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+    p { margin-bottom: 14px; font-size: 0.92rem; }
+    .tip-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .tip-box strong { color: #fde047; display: block; margin-bottom: 6px; }
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .nav-links a {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { border-color: #38bdf8; color: #fff; }
+
+    /* アフィリエイト（おすすめ周辺機器）セクション */
+    .gear-section {
+      margin-top: 24px;
+      width: 100%;
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 22px 28px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .gear-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+      padding-bottom: 8px;
+      gap: 10px;
+    }
+    .gear-header h2 {
+      font-family: 'Lilita One', 'Noto Sans JP', cursive;
+      font-size: 1.25rem;
+      color: #fde047;
+      margin: 0;
+      border: none;
+      padding: 0;
+    }
+    .pr-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .gear-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gear-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .gear-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .gear-card h3 {
+      font-size: 0.98rem;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .gear-card p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #94a3b8;
+      margin-bottom: 0;
+    }
+    .gear-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: opacity 0.2s;
+    }
+    .gear-btn:hover { opacity: 0.9; }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    footer a { color: #94a3b8; text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      article, .gear-section { padding: 20px; }
+      .nav-links, .gear-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn" id="btnBack">← Back to Simulator</a>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="langJa" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article id="contentArea"></article>
+
+    <section class="gear-section" id="gearSection"></section>
+
+    <footer>
+      This material is unofficial and is not endorsed by Supercell. For more information see <a
+        href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">Supercell's Fan Content
+        Policy</a>.
+    </footer>
+  </div>
+
+  <script>
+    function renderGear(isJa) {
+      const gearSection = document.getElementById('gearSection');
+      gearSection.innerHTML = isJa ? `
+        <div class="gear-header">
+          <h2>1マスの置きミスを防ぐおすすめプレイ環境</h2>
+          <span class="pr-badge">PR / 広告</span>
+        </div>
+        <p>4-4や3-4などの精密なタイル配置を安定させるには、画面の滑りやすさと端末の固定環境が重要です。</p>
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">操作精度アップ</span>
+              <h3>アンチグレア保護フィルム</h3>
+              <p>指の引っかかりや反射を抑え、乾燥・手汗に関わらず常に一定のスピードでスワイプ配置できます。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmobile123%2F417%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">誤タップ防止</span>
+              <h3>超薄型ゲーミング指サック</h3>
+              <p>連戦時の画面の摩擦ブレを防ぎ、咄嗟の防衛施設や呪文を1マス単位で正確に置けます。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fapnshop%2Ffinger-stall-gin%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">両手操作の安定</span>
+              <h3>角度調整タブレットスタンド</h3>
+              <p>iPadやスマホをベストな角度でしっかり固定し、両手での高速カード出しと視認性を両立します。</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-stn035%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">楽天市場で見る</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+        </div>
+      ` : `
+        <div class="gear-header">
+          <h2>Recommended Gear for Pixel-Perfect Placements</h2>
+          <span class="pr-badge">Ad / Affiliate</span>
+        </div>
+        <p>Eliminate misclicks on 4-4 and 3-4 tile placements with consistent screen glide and a stable viewing setup.</p>
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Smooth Glide</span>
+              <h3>Matte Anti-Glare Screen Protector</h3>
+              <p>Reduces finger friction and glare so every drag-and-drop placement lands on the exact tile you intend.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmobile123%2F417%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Zero Misclicks</span>
+              <h3>Ultra-Thin Gaming Finger Sleeves</h3>
+              <p>Prevents sweat drag during intense overtime defenses for crisp, reliable spell and building drops.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fapnshop%2Ffinger-stall-gin%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+          <div class="gear-card">
+            <div>
+              <span class="gear-tag">Stable Setup</span>
+              <h3>Adjustable Tablet & Phone Stand</h3>
+              <p>Holds your iPad or phone at an ergonomic angle for fast two-handed play without neck strain.</p>
+            </div>
+            <a href="https://af.moshimo.com/af/c/click?a_id=5942551&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsanwadirect%2F200-stn035%2F" target="_blank" rel="nofollow noopener" referrerpolicy="no-referrer-when-downgrade" attributionsrc class="gear-btn">Check Price (Rakuten)</a>
+            <img src="https://i.moshimo.com/af/i/impression?a_id=5942551&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" alt="" loading="lazy">
+          </div>
+        </div>
+      `;
+    }
+
+    function setLang(lang) {
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langJa').classList.toggle('active', lang === 'ja');
+      const isJa = lang === 'ja';
+      document.getElementById('btnBack').textContent = isJa ? '← シミュレーターに戻る' : '← Back to Simulator';
+
+      document.getElementById('contentArea').innerHTML = isJa ? `
+        <h1>対バルーン（エアバルーン）防衛施設配置ガイド</h1>
+        <p class="lead">一撃のダメージが極めて重く、撃墜時の爆破ダメージまで持つエアバルーンを、タワーへ1発も近づけずに完封する施設配置を解説します。</p>
+
+        <h2>1. 大外バルーンには「4-3 引き寄せ配置」（テスラ・インフェルノ）</h2>
+        <p>バルーンはアリーナ一番端の<strong>大外（Outer Edge）</strong>から出されることが非常に多く、通常の4-4配置ではターゲットを取れずにタワーへ直行されます。</p>
+        <p><strong>インフェルノタワー</strong>などの3×3施設は攻め側レーンへ1マス寄せた<strong>「4-3配置」</strong>、<strong>2×2テスラ</strong>も攻め側へ1〜2マス寄せた位置に置くことで、大外バルーンを確実に中央へ引っ張り両タワーの攻撃を当てられます。</p>
+
+        <h2>2. 大砲・ボムタワー・ゴブリンの檻を使う場合の注意点</h2>
+        <p><strong>大砲（Cannon）・ボムタワー・ゴブリンの檻</strong>は空ユニットを攻撃できませんが、建物ターゲットのバルーンを引き寄せる「壁（タゲ取り）」としては機能します。</p>
+        <p>大外バルーンを中央へ誘導する際は、3×3施設を<strong>4-3または3-3配置</strong>に置きつつ、マスケット銃士やアイスウィザード、コウモリの群れなどの対空ユニットを逆サイド寄り（呪文で同時に削られない位置）に添えて撃墜します。</p>
+
+        <h2>3. 対ラヴァハウンド＋バルーン（ラヴァバル）の置き方</h2>
+        <p>前にラヴァハウンドがいる状態で後ろからバルーンが来る場合、施設を早く置きすぎるとラヴァハウンドに吸われてしまいます。<strong>バルーンが川を渡る直前まで引きつけてから4-3（または高め3-3）に施設を置く</strong>ことで、ラヴァハウンドをスルーしてバルーンだけを直接施設へ誘導できます。</p>
+
+        <div class="tip-box">
+          <strong>実戦でのワンポイント（爆破ダメージ回避）</strong>
+          インフェルノタワーやテスラを<strong>4-3位置（タワーから4マス以上離れた位置）</strong>に置いておけば、バルーンを撃墜した瞬間の落下爆破ダメージもプリンセスタワーに一切入らず、完全ノーダメージで防衛できます。
+        </div>
+
+        <div class="nav-links">
+          <a href="tesla-guide.html">前へ：2×2 テスラ完全配置ガイド →</a>
+          <a href="hog-rider.html">対ホグライダー防衛施設配置ガイド →</a>
+          <a href="skeleton-barrel.html">対スケルトンバレル（3-4 / 4-3配置）ガイド →</a>
+          <a href="index.html">インタラクティブ配置シミュレーターを使う →</a>
+        </div>
+      ` : `
+        <h1>How to Counter Balloon: Optimal Building Placements</h1>
+        <p class="lead">Balloon deals devastating tower damage and drops a death bomb upon destruction. Learn the exact 4-3 and 3-3 tile pulls to shut down Outer Edge Balloons with zero tower damage.</p>
+
+        <h2>1. Anti-Outer Edge Pull: 4-3 Plant (Tesla & Inferno Tower)</h2>
+        <p>Most Balloon players deploy on the <strong>Outer Edge</strong> tile along the arena wall, which completely bypasses a standard 4-4 building.</p>
+        <p>Place 3x3 air-targeting buildings like <strong>Inferno Tower</strong> in the <strong>4-3 spot</strong> (1 tile closer to the attacking lane), or shift a <strong>2x2 Tesla</strong> 1–2 tiles toward the lane to pull the Balloon into dual Princess Tower fire.</p>
+
+        <h2>2. Using Ground-Only Buildings (Cannon, Bomb Tower & Cage)</h2>
+        <p>Although <strong>Cannon, Bomb Tower, and Goblin Cage</strong> cannot shoot air units, they still pull building-targeting Balloons off your tower.</p>
+        <p>Plant them in the <strong>4-3 or 3-3 spot</strong> to buy maximum travel time while placing your air DPS (Musketeer, Bats, or Ice Wizard) spaced away from the building so a single Fireball or Freeze cannot hit both.</p>
+
+        <h2>3. Bypassing Lava Hound in LavaLoon Pushes</h2>
+        <p>Against LavaLoon, pre-planting too early causes your building to lock onto the Lava Hound instead. Wait until the <strong>Lava Hound crosses ahead and the Balloon reaches the river</strong>, then drop your building in the 4-3 or 3-3 spot to pull only the Balloon.</p>
+
+        <div class="tip-box">
+          <strong>Pro Tip: Avoiding Death Bomb Damage</strong>
+          Pulling the Balloon to the <strong>4-3 tile</strong> keeps it far enough from your Princess Tower that even its death bomb explodes harmlessly in the center.
+        </div>
+
+        <div class="nav-links">
+          <a href="tesla-guide.html">Prev: Complete 2x2 Tesla Placement Guide →</a>
+          <a href="hog-rider.html">How to Counter Hog Rider →</a>
+          <a href="skeleton-barrel.html">Skeleton Barrel Placement Guide →</a>
+          <a href="index.html">Open Interactive Placement Simulator →</a>
+        </div>
+      `;
+      renderGear(isJa);
+    }
+    setLang('en');
+  </script>
+</body>
+
+</html>
