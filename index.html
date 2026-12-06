@@ -793,6 +793,13 @@
             <span>E-Giant</span>
             <span class="card-cost">7</span>
           </button>
+                    <button type="button" class="card-btn" data-card="balloon" onclick="setEnemy('balloon')">
+            <img src="https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/balloon.png"
+              alt="Balloon">
+            <span>Balloon</span>
+            <span class="card-cost">5</span>
+          </button>
+
         </div>
       </div>
 
@@ -1048,7 +1055,14 @@
         nameJa: 'エレクトロジャイアント',
         type: 'ground',
         img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/electro-giant.png'
+      },
+      balloon: {
+        nameEn: 'Balloon',
+        nameJa: 'エアバルーン',
+        type: 'air',
+        img: 'https://raw.githubusercontent.com/RoyaleAPI/cr-api-assets/master/cards/balloon.png'
       }
+
     };
 
     const heavyTankKeys = ['giant', 'golem', 'rune_giant', 'elixir_golem', 'goblin_giant', 'electro_giant'];
@@ -1283,12 +1297,12 @@
           descText = isJa
             ? `<strong>攻め側寄せ配置（対大型飛行）:</strong><br>${laneWordJa}レーン側へ2マス寄せることで、大外・内側のどちらのルートから来ても確実にテスラへ引き寄せます。`
             : `<strong>Lane-Biased Pull (Anti-Minion Giant):</strong><br>Shifted 2 tiles toward the ${currentLane} lane to securely agro from both Outer Edge and Inner Tile routes.`;
-        } else if (currentEnemy === 'skel_barrel') {
+                } else if (currentEnemy === 'skel_barrel' || currentEnemy === 'balloon') {
           row = 21;
           col = (currentLane === 'left') ? 7 : 9;
           descText = isJa
-            ? `<strong>1マス寄せ配置（対スケルトンバレル）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出し・橋前出しのどちらのスケルトンバレルも確実にタゲを取ります。`
-            : `<strong>Lane-Biased Plant (Anti-Skeleton Barrel):</strong><br>Shifted 1 tile toward the ${currentLane} lane to securely agro the Skeleton Barrel from both Outer and Inner paths.`;
+            ? `<strong>1マス寄せ配置（対${enemyName}）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出し・橋前出しのどちらの${enemyName}も確実にタゲを取ります。`
+            : `<strong>Lane-Biased Plant (Anti-${enemyName}):</strong><br>Shifted 1 tile toward the ${currentLane} lane to securely agro the ${enemyName} from both Outer and Inner paths.`;
         } else {
           row = 21;
           col = 8;
@@ -1315,7 +1329,7 @@
           descText = isJa
             ? '<strong>逆サイド寄せ4-4配置（対大型タンク）:</strong><br>歩行速度の遅い大型ユニットを中央へ長く歩かせ、両タワーからの総ダメージを最大化します。'
             : '<strong>Lane-Biased Center Plant:</strong><br>Placed 4 tiles from river, offset toward the opposite side to maximize walking distance and tower DPS against heavy tanks.';
-        } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer') {
+        } else if ((currentEnemy === 'skel_barrel' || currentEnemy === 'balloon') && currentSpawnPos === 'outer') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
           descText = isJa
@@ -1336,19 +1350,20 @@
           descText = isJa
             ? '<strong>4-3 引き寄せ配置:</strong><br>攻め側へ1マス寄せることで、大外・内側の両ルートから確実に施設へターゲットを取ります。'
             : '<strong>Deep 4-3 Plant:</strong><br>Shifted 1 tile outward to agro from both Outer and Inner routes under dual tower DPS.';
-        } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer' && (currentDef === 'tombstone' || currentDef === 'goblin_hut')) {
+                } else if ((currentEnemy === 'skel_barrel' || currentEnemy === 'balloon') && currentSpawnPos === 'outer' && (currentDef === 'tombstone' || currentDef === 'goblin_hut')) {
           row = 20;
           col = (currentLane === 'left') ? 7 : 8;
           descText = isJa
-            ? `<strong>3-4 高め配置（${defName}・大外対策）:</strong><br>横にはずらさず川側へ1マス上げることで、大外出しのスケルトンバレルを確実にタゲ取りしつつ逆サイドへの影響を抑えます。`
-            : `<strong>3-4 High Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>Shifted 1 tile up toward the river so Outer Edge Skeleton Barrels reliably lock onto the spawner without shifting laterally.`;
-        } else if (currentEnemy === 'skel_barrel' && currentSpawnPos === 'outer') {
+            ? `<strong>3-4 高め配置（${defName}・対${enemyName}大外対策）:</strong><br>横にはずらさず川側へ1マス上げることで、大外出しの${enemyName}を確実にタゲ取りしつつ逆サイドへの影響を抑えます。`
+            : `<strong>3-4 High Plant (Anti-${enemyName} - Outer Edge):</strong><br>Shifted 1 tile up toward the river so Outer Edge ${enemyName}s reliably lock onto the spawner without shifting laterally.`;
+        } else if ((currentEnemy === 'skel_barrel' || currentEnemy === 'balloon') && currentSpawnPos === 'outer') {
           row = 21;
           col = (currentLane === 'left') ? 6 : 9;
           descText = isJa
-            ? `<strong>4-3 引き寄せ配置（スケルトンバレル大外対策）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出しのスケルトンバレルがタワーへ直行するのを防ぎます。`
-            : `<strong>4-3 Pull Plant (Anti-Skeleton Barrel - Outer Edge):</strong><br>Shifted 1 tile toward the ${currentLane} lane so Outer Edge Skeleton Barrels reliably lock onto the building.`;
+            ? `<strong>4-3 引き寄せ配置（対${enemyName}大外対策）:</strong><br>${laneWordJa}レーン側へ1マス寄せることで、大外出しの${enemyName}がタワーへ直行するのを防ぎます。`
+            : `<strong>4-3 Pull Plant (Anti-${enemyName} - Outer Edge):</strong><br>Shifted 1 tile toward the ${currentLane} lane so Outer Edge ${enemyName}s reliably lock onto the building.`;
         } else {
+
           row = 21;
           col = (currentLane === 'left') ? 7 : 8;
           descText = isJa
